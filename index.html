@@ -1,526 +1,710 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mozafil.cick</title>
-<meta name="description" content="Tempat menonton dan berbagi video favorit Anda.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
 
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="gofile.io">
-<meta property="og:title" content="gofile.io">
-<meta property="og:description" content="Video Gratis - Koleksi video tersedia">
-<meta property="og:url" content="https://salsabilahanifa2016-spec.github.io/video-gratis/">
-<meta property="og:image" content="https://raw.githubusercontent.com/salsabilahanifa2016-spec/video-gratis/main/gofile-thumbnail.png">
-<meta property="og:image:width" content="500">
-<meta property="og:image:height" content="500">
+  <title>mozafil.click | Watch and Share Videos</title>
+  <meta name="description" content="Discover, watch, and share your favorite videos on mozafil.click.">
 
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="gofile.io">
-<meta name="twitter:description" content="Video Gratis">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/salsabilahanifa2016-spec/video-gratis/main/gofile-thumbnail.png">
-<style>
-* {
-  box-sizing: border-box;
-}
+  <link rel="canonical" href="https://mozafil.click/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mozafil.click">
+  <meta property="og:title" content="mozafil.click | Watch and Share Videos">
+  <meta property="og:description" content="Discover, watch, and share your favorite videos.">
+  <meta property="og:url" content="https://mozafil.click/">
 
-body {
-  margin: 0;
-  padding: 15px;
-  background: #080808;
-  color: white;
-  font-family: Arial, sans-serif;
-}
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="mozafil.click | Watch and Share Videos">
+  <meta name="twitter:description" content="Discover, watch, and share your favorite videos.">
 
-.container {
-  max-width: 900px;
-  margin: auto;
-}
+  <style>
+    :root {
+      --ink: #151b43;
+      --muted: #69718d;
+      --purple: #6818df;
+      --purple-dark: #4d12b8;
+      --blue: #28b7f2;
+      --surface: #ffffff;
+      --page: #f2f5ff;
+      --line: #e5e9f8;
+      --shadow: 0 18px 50px rgba(43, 52, 120, .10);
+    }
 
-header {
-  background: #151515;
-  padding: 20px;
-  border-bottom: 3px solid red;
-  border-radius: 10px;
-}
+    * { box-sizing: border-box; }
 
-h1 {
-  color: #ff2525;
-  margin: 0;
-}
+    html { scroll-behavior: smooth; }
 
-header p {
-  color: #aaa;
-  margin-bottom: 0;
-}
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 0% 10%, rgba(119, 70, 255, .16), transparent 24rem),
+        radial-gradient(circle at 100% 70%, rgba(45, 181, 245, .16), transparent 27rem),
+        var(--page);
+      min-height: 100vh;
+    }
 
-.intro {
-  margin: 25px 0;
-}
+    a { color: inherit; }
 
-.search {
-  width: 100%;
-  padding: 14px;
-  border-radius: 8px;
-  border: 1px solid #444;
-  background: #191919;
-  color: white;
-  font-size: 16px;
-  margin: 10px 0;
-}
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(220,225,246,.9);
+    }
 
-.player {
-  background: #181818;
-  padding: 12px;
-  border-radius: 12px;
-  margin-top: 20px;
-}
+    .nav {
+      max-width: 1180px;
+      min-height: 82px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
 
-.player video {
-  width: 100%;
-  background: black;
-  border-radius: 8px;
-  display: block;
-  max-height: 500px;
-}
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      font-size: clamp(23px, 3vw, 34px);
+      font-weight: 850;
+      letter-spacing: -.8px;
+    }
 
-.play {
-  width: 100%;
-  background: red;
-  color: white;
-  border: 0;
-  padding: 14px;
-  border-radius: 8px;
-  font-size: 16px;
-  margin-top: 12px;
-  cursor: pointer;
-}
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      color: white;
+      background: linear-gradient(145deg, #8a22f0, #4d17d4);
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(104,24,223,.24);
+      font-size: 21px;
+    }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 18px;
-}
+    .brand-name span { color: var(--purple); }
 
-.video-card {
-  background: #202020;
-  border: 1px solid #444;
-  border-radius: 12px;
-  overflow: hidden;
-  cursor: pointer;
-}
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-weight: 700;
+      color: #303858;
+    }
 
-.video-card:hover {
-  border-color: red;
-  transform: translateY(-3px);
-}
+    .nav-links a {
+      text-decoration: none;
+      padding: 12px 2px;
+    }
 
-.thumb {
-  height: 130px;
-  position: relative;
-  overflow: hidden;
-  background: #111;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+    .nav-links a:hover { color: var(--purple); }
 
-.thumb video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+    .search-wrap {
+      width: min(270px, 25vw);
+      position: relative;
+    }
 
-/* TOMBOL PLAY BULAT MERAH */
-.thumb span {
-  position: absolute;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: #ff2020;
-  border: 2px solid rgba(255,255,255,0.9);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 23px;
-  padding-left: 4px;
-  text-shadow: none;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.6);
-  pointer-events: none;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
+    .search-wrap::before {
+      content: "⌕";
+      position: absolute;
+      left: 15px;
+      top: 5px;
+      color: #505a7e;
+      font-size: 27px;
+      pointer-events: none;
+    }
 
-.video-card:hover .thumb span {
-  transform: scale(1.12);
-  background: #e00000;
-}
+    .search {
+      width: 100%;
+      padding: 13px 16px 13px 43px;
+      border: 1px solid #dce1f2;
+      border-radius: 999px;
+      outline: none;
+      color: var(--ink);
+      background: #f8f9fd;
+      font: inherit;
+    }
 
-.video-card h3,
-.video-card p {
-  padding: 0 10px;
-}
+    .search:focus {
+      border-color: #9c79ed;
+      box-shadow: 0 0 0 4px rgba(104,24,223,.09);
+    }
 
-.video-card h3 {
-  font-size: 14px;
-}
+    .page {
+      max-width: 1120px;
+      margin: 26px auto 48px;
+      padding: 0 22px;
+    }
 
-.video-card p {
-  font-size: 12px;
-  color: #bbb;
-}
+    .hero {
+      min-height: 150px;
+      padding: 30px 34px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 26px;
+      background:
+        radial-gradient(ellipse at 90% 110%, rgba(38,184,245,.85), transparent 43%),
+        linear-gradient(110deg, #e2eaff, #dce6ff 60%, #c7eaff);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      overflow: hidden;
+      position: relative;
+    }
 
-.share {
-  width: calc(100% - 20px);
-  margin: 5px 10px 12px;
-  padding: 11px;
-  background: #1769aa;
-  color: white;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
-  cursor: pointer;
-}
+    .hero-icon {
+      flex: 0 0 76px;
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      color: white;
+      font-size: 38px;
+      background: linear-gradient(145deg, #8422ec, #4e16d4);
+      transform: rotate(-5deg);
+      box-shadow: 0 12px 24px rgba(91,30,207,.2);
+    }
 
-.info {
-  background: #191919;
-  padding: 15px;
-  border-radius: 10px;
-  margin-top: 25px;
-}
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(27px, 4vw, 39px);
+      letter-spacing: -.8px;
+    }
 
-#status {
-  color: #aaa;
-  font-size: 13px;
-}
+    .hero p {
+      margin: 0;
+      font-size: clamp(15px, 2vw, 19px);
+      font-weight: 550;
+      color: #26345f;
+    }
 
-footer {
-  text-align: center;
-  color: #888;
-  margin: 35px 0 10px;
-}
+    .panel {
+      margin-top: 20px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.95);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
 
-@media(max-width:400px) {
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      font-size: clamp(23px, 3vw, 31px);
+      letter-spacing: -.5px;
+    }
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    .heading-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--ink);
+      border-radius: 50%;
+      font-size: 16px;
+    }
+
+    .player-frame {
+      width: 100%;
+      max-height: 620px;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #11131a;
+      border-radius: 16px;
+      object-fit: contain;
+    }
+
+    .play-button {
+      width: 100%;
+      min-height: 60px;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 15px;
+      color: white;
+      background: linear-gradient(100deg, #7818e8, #5012d5);
+      box-shadow: 0 8px 18px rgba(104,24,223,.18);
+      font: inherit;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .18s ease, filter .18s ease;
+    }
+
+    .play-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .play-button:active { transform: translateY(0); }
+
+    .status {
+      min-height: 46px;
+      margin: 12px 0 0;
+      padding: 12px 15px;
+      border-radius: 12px;
+      color: #4b1ab7;
+      background: #f0edff;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .gallery-heading {
+      margin: 30px 0 12px;
+      font-size: 25px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .video-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: white;
+      box-shadow: 0 8px 24px rgba(40,50,110,.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(40,50,110,.12);
+    }
+
+    .thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #20243a, #424b72);
+      cursor: pointer;
+    }
+
+    .thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .thumb-play {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      color: white;
+      background: rgba(91,25,211,.88);
+      box-shadow: 0 4px 16px rgba(0,0,0,.22);
+      pointer-events: none;
+      font-size: 19px;
+    }
+
+    .card-content { padding: 14px; }
+
+    .video-domain {
+      margin: 0 0 6px;
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+    }
+
+    .video-card h3 {
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 9px;
+    }
+
+    .watch-button, .share-button {
+      flex: 1;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .watch-button {
+      color: white;
+      background: var(--purple);
+    }
+
+    .share-button {
+      color: #4f1ac0;
+      background: #eee9ff;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 25px;
+      border: 1px dashed #cbd2ec;
+      border-radius: 14px;
+      color: var(--muted);
+      text-align: center;
+      background: #fafbff;
+    }
+
+    .info {
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fafbff;
+    }
+
+    .info h3 { margin: 0 0 7px; }
+    .info p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+    footer {
+      padding: 28px 10px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .nav { flex-wrap: wrap; min-height: auto; gap: 12px; }
+      .nav-links { order: 3; width: 100%; justify-content: center; gap: 22px; font-size: 14px; }
+      .search-wrap { width: min(240px, 45vw); margin-left: auto; }
+      .page { margin-top: 18px; padding: 0 13px; }
+      .hero { padding: 24px 20px; gap: 16px; }
+      .hero-icon { width: 58px; height: 58px; flex-basis: 58px; font-size: 29px; }
+      .panel { padding: 16px; border-radius: 19px; }
+    }
+
+    @media (max-width: 430px) {
+      .brand { font-size: 22px; gap: 8px; }
+      .brand-mark { width: 35px; height: 35px; border-radius: 11px; }
+      .search-wrap { width: 100%; order: 2; }
+      .nav-links { gap: 15px; font-size: 13px; }
+      .hero { align-items: flex-start; }
+      .hero-icon { display: none; }
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
-<div class="container">
+  <div class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="mozafil.click home">
+        <span class="brand-mark">▶</span>
+        <span class="brand-name">mozafil<span>.click</span></span>
+      </a>
 
-<header>
-  <h1>▶ mozafil.cick</h1>
-  <p>A place to watch your favorite videos</p>
-</header>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#videos">Videos</a>
+        <a href="#featured">Featured</a>
+      </div>
 
-<section class="intro">
-  <h2>welcome!</h2>
-  <p>Enjoy your collection of favorite videos.</p>
-</section>
+      <div class="search-wrap">
+        <input class="search" id="search" type="search" placeholder="Search videos..." aria-label="Search videos">
+      </div>
+    </nav>
+  </div>
 
-<div class="player">
-  <h2 id="judulVideo">Video Favorit 1</h2>
+  <main class="page" id="home">
+    <section class="hero" aria-label="Welcome">
+      <div class="hero-icon" aria-hidden="true">▶</div>
+      <div>
+        <h1>Welcome to mozafil.click</h1>
+        <p>Discover, watch, and share your favorite videos.</p>
+      </div>
+    </section>
 
-  <video id="myVideo" controls playsinline preload="metadata">
-    Browser Anda tidak mendukung pemutar video.
-  </video>
+    <section class="panel" id="featured">
+      <h2 class="section-heading">
+        <span class="heading-icon" aria-hidden="true">▶</span>
+        <span id="videoTitle">Featured Video</span>
+      </h2>
 
-  <button class="play" onclick="playVideo()">
-    ▶ PLAY VIDEO
-  </button>
+      <video id="myVideo" class="player-frame" controls playsinline preload="metadata">
+        Your browser does not support HTML5 video.
+      </video>
 
-  <p id="status">Select a video.</p>
-</div>
+      <button class="play-button" id="playButton" type="button">▶ PLAY VIDEO</button>
+      <p class="status" id="status" role="status" aria-live="polite">Select a video from the gallery to start watching.</p>
+    </section>
 
-<h2>🎬 GALERI VIDEO</h2>
+    <section id="videos">
+      <h2 class="gallery-heading">Explore Videos</h2>
+      <div class="gallery" id="gallery">
+        <div class="empty-state">Loading videos...</div>
+      </div>
+    </section>
 
-<input
-  class="search"
-  id="search"
-  placeholder="🔍 Cari video..."
-  oninput="cariVideo()"
->
+    <section class="info">
+      <h3>About mozafil.click</h3>
+      <p>Your place to discover and enjoy videos. Select a video to watch it, or use the share button to send its link to others.</p>
+    </section>
 
-<div class="gallery" id="gallery">
-  <p>Memuat video...</p>
-</div>
+    <footer>© <span id="year"></span> mozafil.click. All rights reserved.</footer>
+  </main>
 
-<div class="info">
-  <h3>FREE VIDEOS</h3>
-  <p>Thanks for visiting..</p>
-</div>
+  <script>
+    // Supabase connection: keep the existing project and public publishable key.
+    const SUPABASE_URL = "https://caozpvkxlribhnxtxcig.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_hGqAPlEVvPs0kAddw4RXhQ_exdtZJH7";
 
-<footer>© 2026 gofile.io</footer>
+    // New public website address used for every newly copied video link.
+    const PAGE_URL = "https://mozafil.click/";
 
-</div>
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const video = document.getElementById("myVideo");
+    const gallery = document.getElementById("gallery");
+    const statusText = document.getElementById("status");
 
-<script>
-const SUPABASE_URL =
-  "https://caozpvkxlribhnxtxcig.supabase.co";
+    let videoList = [];
+    let activeVideo = null;
 
-const SUPABASE_KEY =
-  "sb_publishable_hGqAPlEVvPs0kAddw4RXhQ_exdtZJH7";
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-const PAGE_URL =
-  "https://salsabilahanifa2016-spec.github.io/video-gratis/";
-
-const SMART_LINK =
-  "https://auctionr.org/4/b15e62f3c96787da2b1e1c0a74ce3980";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const video = document.getElementById("myVideo");
-
-let daftarVideo = [];
-let videoAktif = null;
-let iklanSudahDibuka = false;
-
-// IKLAN POPUNDER
-function bukaIklanPopunder() {
-  if (iklanSudahDibuka) return;
-
-  const tab = window.open(SMART_LINK, "_blank");
-
-  if (tab) iklanSudahDibuka = true;
-}
-
-// MEMUTAR VIDEO
-function playVideo() {
-  if (!videoAktif) {
-    document.getElementById("status").textContent =
-      "Pilih video terlebih dahulu.";
-    return;
-  }
-
-  bukaIklanPopunder();
-
-  video.play().catch(() => {
-    document.getElementById("status").textContent =
-      "Tekan PLAY VIDEO untuk memulai.";
-  });
-}
-
-// MEMBUAT LINK BERBAGI LANGSUNG KE GITHUB PAGES
-function buatLinkShare(item) {
-  return `${PAGE_URL}?video=${encodeURIComponent(item.id)}`;
-}
-
-// SALIN LINK
-async function salinLink(item) {
-  const link = buatLinkShare(item);
-
-  try {
-    await navigator.clipboard.writeText(link);
-
-    document.getElementById("status").textContent =
-      "Link berhasil disalin! Silakan bagikan.";
-  } catch (error) {
-    const area = document.createElement("textarea");
-    area.value = link;
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-
-    document.body.appendChild(area);
-    area.select();
-
-    const berhasil = document.execCommand("copy");
-    area.remove();
-
-    if (berhasil) {
-      document.getElementById("status").textContent =
-        "Link berhasil disalin!";
-    } else {
-      window.prompt("Salin link video:", link);
+    function setStatus(message) {
+      statusText.textContent = message;
     }
-  }
-}
 
-// MEMUAT VIDEO DARI SUPABASE
-async function muatVideo() {
-  const gallery = document.getElementById("gallery");
+    async function playVideo() {
+      if (!activeVideo || !video.src) {
+        setStatus("Please select a video from the gallery first.");
+        return;
+      }
 
-  gallery.textContent = "Memuat video...";
-
-  const { data, error } = await db
-    .from("videos")
-    .select("id,title,file_path,created_at")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    gallery.textContent =
-      "Gagal memuat video: " + error.message;
-    return;
-  }
-
-  daftarVideo = data || [];
-  gallery.innerHTML = "";
-
-  if (daftarVideo.length === 0) {
-    gallery.textContent = "Belum ada video.";
-    return;
-  }
-
-  daftarVideo.forEach(item => {
-    const url = db.storage
-      .from("videos")
-      .getPublicUrl(item.file_path).data.publicUrl;
-
-    const card = document.createElement("div");
-    card.className = "video-card";
-    card.dataset.name = (item.title || "").toLowerCase();
-
-    // THUMBNAIL VIDEO
-    const thumb = document.createElement("div");
-    thumb.className = "thumb";
-
-    const preview = document.createElement("video");
-    preview.src = url;
-    preview.muted = true;
-    preview.playsInline = true;
-    preview.preload = "metadata";
-preview.addEventListener("loadedmetadata", () => {
-  preview.currentTime = Math.min(1, preview.duration / 2);
-});
-    const playIcon = document.createElement("span");
-    playIcon.textContent = "▶";
-
-    thumb.append(preview, playIcon);
-
-    thumb.addEventListener("click", event => {
-      event.stopPropagation();
-      pilihVideo(item);
-    });
-
-    // JUDUL
-    const title = document.createElement("h3");
-    title.textContent = item.title || "Video Favorit";
-
-    const desc = document.createElement("p");
-    desc.textContent = "Klik untuk menonton";
-
-    // TOMBOL SALIN LINK
-    const share = document.createElement("button");
-    share.className = "share";
-    share.textContent = "🔗 SALIN LINK";
-
-    share.addEventListener("click", event => {
-      event.stopPropagation();
-      salinLink(item);
-    });
-
-    card.addEventListener("click", () => {
-      pilihVideo(item);
-    });
-
-    card.append(thumb, title, desc, share);
-    gallery.appendChild(card);
-  });
-
-  // MEMBUKA VIDEO DARI LINK BERBAGI
-  const params = new URLSearchParams(window.location.search);
-  const id = params.get("video");
-
-  if (id) {
-    const pilihan = daftarVideo.find(
-      item => String(item.id) === id
-    );
-
-    if (pilihan) {
-      pilihVideo(pilihan);
+      try {
+        await video.play();
+      } catch (error) {
+        setStatus("Playback could not start. Please press the play control on the video player.");
+      }
     }
-  }
-}
 
-// MEMILIH VIDEO
-function pilihVideo(item) {
-  videoAktif = item;
+    function createShareLink(item) {
+      const link = new URL(PAGE_URL);
+      link.searchParams.set("video", item.id);
+      return link.toString();
+    }
 
-  const url = db.storage
-    .from("videos")
-    .getPublicUrl(item.file_path).data.publicUrl;
+    async function copyShareLink(item) {
+      const link = createShareLink(item);
 
-  document.getElementById("judulVideo").textContent =
-    item.title || "Video Favorit";
+      try {
+        await navigator.clipboard.writeText(link);
+        setStatus("Link copied successfully. You can now share it.");
+      } catch (error) {
+        const field = document.createElement("textarea");
+        field.value = link;
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
 
-  document.getElementById("status").textContent =
-    "Memuat video...";
+        const copied = document.execCommand("copy");
+        field.remove();
 
-  video.pause();
-  video.src = url;
-  video.load();
+        if (copied) {
+          setStatus("Link copied successfully. You can now share it.");
+        } else {
+          window.prompt("Copy this video link:", link);
+        }
+      }
+    }
 
-  video.onloadedmetadata = () => {
-    document.getElementById("status").textContent =
-      "Video siap diputar: " + item.title;
-  };
+    function selectVideo(item) {
+      activeVideo = item;
 
-  video.onerror = () => {
-    document.getElementById("status").textContent =
-      "Gagal memuat video.";
-  };
+      const publicUrl = db.storage
+        .from("videos")
+        .getPublicUrl(item.file_path).data.publicUrl;
 
-  document.querySelector(".player").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
+      document.getElementById("videoTitle").textContent = item.title || "Featured Video";
+      setStatus("Loading video...");
 
-// PENCARIAN VIDEO
-function cariVideo() {
-  const kata = document
-    .getElementById("search")
-    .value.toLowerCase();
+      video.pause();
+      video.src = publicUrl;
+      video.load();
 
-  document.querySelectorAll(".video-card").forEach(card => {
-    card.style.display =
-      card.dataset.name.includes(kata) ? "block" : "none";
-  });
-}
+      video.onloadedmetadata = () => {
+        setStatus("Video is ready: " + (item.title || "Untitled video"));
+      };
 
-// JALANKAN GALERI
-muatVideo();
-</script>
+      video.onerror = () => {
+        setStatus("Unable to load this video. Please try another video.");
+      };
 
-<!-- 1. BANNER ADS -->
-<script async fetchpriority="high" data-cfasync="false" src="https://brijmohan.org/21/a6a1f007f991ebf926c3375069a572da"></script>
-<div id="container-a6a1f007f991ebf926c3375069a572da"></div>
+      document.getElementById("featured").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
 
-<!-- 2. POPUNDER ADS -->
-<script data-cfasync="false" src="https://ahuramazda.org/1/cb5dfc16adc2216a090804a2a0c897d0"></script>
+    function createVideoCard(item) {
+      const publicUrl = db.storage
+        .from("videos")
+        .getPublicUrl(item.file_path).data.publicUrl;
 
-<!-- 3. SOCIAL BAR ADS -->
-<script data-cfasync="false" src="https://brijmohan.org/14/d3d7204204adc2b71ce2f5126c8636f8"></script>
+      const card = document.createElement("article");
+      card.className = "video-card";
+      card.dataset.name = (item.title || "").toLowerCase();
 
-<!-- Histats.com START -->
-<script type="text/javascript">
-var _Hasync = _Hasync || [];
-_Hasync.push(['Histats.start', '1,5068927,4,0,0,0,00010000']);
-_Hasync.push(['Histats.fasi', '1']);
-_Hasync.push(['Histats.track_hits', '']);
-(function() {
-var hs = document.createElement('script');
-hs.type = 'text/javascript';
-hs.async = true;
-hs.src = ('//s10.histats.com/js15_as.js');
-(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
-})();
-</script>
-<noscript>
-<a href="/" target="_blank">
-<img src="//sstatic1.histats.com/0.gif?5068927&101" alt="web counter" border="0">
-</a>
-</noscript>
-<!-- Histats.com END -->
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+      thumb.setAttribute("role", "button");
+      thumb.setAttribute("tabindex", "0");
+      thumb.setAttribute("aria-label", "Watch " + (item.title || "video"));
 
+      const preview = document.createElement("video");
+      preview.src = publicUrl;
+      preview.muted = true;
+      preview.playsInline = true;
+      preview.preload = "none";
+      preview.setAttribute("aria-hidden", "true");
+
+      const playIcon = document.createElement("span");
+      playIcon.className = "thumb-play";
+      playIcon.textContent = "▶";
+
+      thumb.append(preview, playIcon);
+
+      const content = document.createElement("div");
+      content.className = "card-content";
+
+      const domain = document.createElement("p");
+      domain.className = "video-domain";
+      domain.textContent = "mozafil.click";
+
+      const title = document.createElement("h3");
+      title.textContent = item.title || "Untitled video";
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+
+      const watch = document.createElement("button");
+      watch.className = "watch-button";
+      watch.type = "button";
+      watch.textContent = "Watch";
+
+      const share = document.createElement("button");
+      share.className = "share-button";
+      share.type = "button";
+      share.textContent = "↗ Share";
+
+      const openVideo = () => selectVideo(item);
+      thumb.addEventListener("click", openVideo);
+      thumb.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openVideo();
+        }
+      });
+      watch.addEventListener("click", openVideo);
+      share.addEventListener("click", event => {
+        event.stopPropagation();
+        copyShareLink(item);
+      });
+
+      actions.append(watch, share);
+      content.append(domain, title, actions);
+      card.append(thumb, content);
+
+      return card;
+    }
+
+    async function loadVideos() {
+      gallery.innerHTML = '<div class="empty-state">Loading videos...</div>';
+
+      const { data, error } = await db
+        .from("videos")
+        .select("id,title,file_path,created_at")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        gallery.innerHTML = "";
+        const message = document.createElement("div");
+        message.className = "empty-state";
+        message.textContent = "Unable to load videos: " + error.message;
+        gallery.appendChild(message);
+        setStatus("The video library could not be loaded.");
+        return;
+      }
+
+      videoList = data || [];
+      gallery.innerHTML = "";
+
+      if (videoList.length === 0) {
+        gallery.innerHTML = '<div class="empty-state">No videos have been uploaded yet.</div>';
+        return;
+      }
+
+      videoList.forEach(item => gallery.appendChild(createVideoCard(item)));
+
+      // Automatically open a video when the page is visited through a shared link.
+      const sharedVideoId = new URLSearchParams(window.location.search).get("video");
+      if (sharedVideoId) {
+        const selected = videoList.find(item => String(item.id) === sharedVideoId);
+        if (selected) {
+          selectVideo(selected);
+        } else {
+          setStatus("The shared video could not be found.");
+        }
+      }
+    }
+
+    function searchVideos() {
+      const keyword = document.getElementById("search").value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      document.querySelectorAll(".video-card").forEach(card => {
+        const matches = card.dataset.name.includes(keyword);
+        card.style.display = matches ? "" : "none";
+        if (matches) visibleCount++;
+      });
+
+      let empty = document.getElementById("noSearchResults");
+      if (visibleCount === 0 && videoList.length > 0) {
+        if (!empty) {
+          empty = document.createElement("div");
+          empty.id = "noSearchResults";
+          empty.className = "empty-state";
+          empty.textContent = "No videos match your search.";
+          gallery.appendChild(empty);
+        }
+      } else if (empty) {
+        empty.remove();
+      }
+    }
+
+    document.getElementById("playButton").addEventListener("click", playVideo);
+    document.getElementById("search").addEventListener("input", searchVideos);
+
+    loadVideos();
+  </script>
 </body>
 </html>
