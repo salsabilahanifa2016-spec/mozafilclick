@@ -1,66 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#15213a">
 
-  <title>mozafil.click | Watch and Share Videos</title>
-  <meta name="description" content="Discover, watch, and share your favorite videos on mozafil.click.">
+  <title>mozafil.click | Tonton and Share Videos</title>
+  <meta name="description" content="Browse, watch, and share video files on mozafil.click.">
 
   <link rel="canonical" href="https://mozafil.click/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="mozafil.click">
-  <meta property="og:title" content="mozafil.click | Watch and Share Videos">
-  <meta property="og:description" content="Discover, watch, and share your favorite videos.">
+  <meta property="og:title" content="mozafil.click | Tonton and Share Videos">
+  <meta property="og:description" content="Tonton dan bagikan video favorit dengan mudah.">
   <meta property="og:url" content="https://mozafil.click/">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="mozafil.click | Watch and Share Videos">
-  <meta name="twitter:description" content="Discover, watch, and share your favorite videos.">
+  <meta name="twitter:title" content="mozafil.click | Tonton and Share Videos">
+  <meta name="twitter:description" content="Tonton dan bagikan video favorit dengan mudah.">
 
   <style>
+
     :root {
-      --ink: #151b43;
-      --muted: #69718d;
-      --purple: #6818df;
-      --purple-dark: #4d12b8;
-      --blue: #28b7f2;
-      --surface: #ffffff;
-      --page: #f2f5ff;
-      --line: #e5e9f8;
-      --shadow: 0 18px 50px rgba(43, 52, 120, .10);
+      --ink: #e6ebf5;
+      --muted: #9aa8c2;
+      --purple: #7c8cff;
+      --purple-dark: #6677e8;
+      --blue: #45c6e8;
+      --surface: #202c46;
+      --page: #15213a;
+      --line: #34425f;
+      --shadow: 0 12px 28px rgba(0,0,0,.18);
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
       color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background:
-        radial-gradient(circle at 0% 10%, rgba(119, 70, 255, .16), transparent 24rem),
-        radial-gradient(circle at 100% 70%, rgba(45, 181, 245, .16), transparent 27rem),
-        var(--page);
+      background: var(--page);
       min-height: 100vh;
     }
-
     a { color: inherit; }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(255,255,255,.94);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(220,225,246,.9);
+      background: #17233c;
+      border-bottom: 1px solid #2a3854;
     }
-
     .nav {
       max-width: 1180px;
-      min-height: 82px;
+      min-height: 76px;
       margin: auto;
       padding: 14px 24px;
       display: flex;
@@ -68,92 +61,67 @@
       justify-content: space-between;
       gap: 22px;
     }
-
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 12px;
       text-decoration: none;
       white-space: nowrap;
-      font-size: clamp(23px, 3vw, 34px);
-      font-weight: 850;
-      letter-spacing: -.8px;
+      font-size: clamp(23px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -.6px;
     }
-
     .brand-mark {
       display: grid;
       place-items: center;
       width: 42px;
       height: 42px;
-      color: white;
-      background: linear-gradient(145deg, #8a22f0, #4d17d4);
-      border-radius: 14px;
-      box-shadow: 0 8px 18px rgba(104,24,223,.24);
-      font-size: 21px;
+      color: #fff;
+      background: #5268db;
+      border-radius: 12px;
+      font-size: 20px;
     }
-
-    .brand-name span { color: var(--purple); }
-
+    .brand-name span { color: #9aaaff; }
     .nav-links {
       display: flex;
       align-items: center;
       gap: 26px;
-      font-weight: 700;
-      color: #303858;
+      font-weight: 650;
+      color: #c3cde0;
     }
+    .nav-links a { text-decoration: none; padding: 12px 2px; }
+    .nav-links a:hover { color: #fff; }
 
-    .nav-links a {
-      text-decoration: none;
-      padding: 12px 2px;
-    }
-
-    .nav-links a:hover { color: var(--purple); }
-
-    .search-wrap {
-      width: min(270px, 25vw);
-      position: relative;
-    }
-
+    .search-wrap { width: min(270px, 25vw); position: relative; }
     .search-wrap::before {
       content: "⌕";
       position: absolute;
       left: 15px;
       top: 5px;
-      color: #505a7e;
+      color: #9aa8c2;
       font-size: 27px;
       pointer-events: none;
     }
-
     .search {
       width: 100%;
       padding: 13px 16px 13px 43px;
-      border: 1px solid #dce1f2;
-      border-radius: 999px;
+      border: 1px solid #3a4968;
+      border-radius: 12px;
       outline: none;
       color: var(--ink);
-      background: #f8f9fd;
+      background: #202c46;
       font: inherit;
     }
+    .search::placeholder { color: #8d9ab4; }
+    .search:focus { border-color: #8495ff; box-shadow: 0 0 0 3px rgba(124,140,255,.12); }
 
-    .search:focus {
-      border-color: #9c79ed;
-      box-shadow: 0 0 0 4px rgba(104,24,223,.09);
-    }
-
-    .page {
-      max-width: 1120px;
-      margin: 26px auto 48px;
-      padding: 0 22px;
-    }
-
+    .page { max-width: 1120px; margin: 26px auto 48px; padding: 0 22px; }
     .hero {
-      min-height: 150px;
+      min-height: 145px;
       padding: 30px 34px;
-      border: 1px solid rgba(255,255,255,.9);
-      border-radius: 26px;
-      background:
-        radial-gradient(ellipse at 90% 110%, rgba(38,184,245,.85), transparent 43%),
-        linear-gradient(110deg, #e2eaff, #dce6ff 60%, #c7eaff);
+      border: 1px solid #34425f;
+      border-radius: 20px;
+      background: #202c46;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -161,233 +129,114 @@
       overflow: hidden;
       position: relative;
     }
-
     .hero-icon {
-      flex: 0 0 76px;
-      width: 76px;
-      height: 76px;
-      display: grid;
-      place-items: center;
-      border-radius: 22px;
+      flex: 0 0 72px;
+      width: 72px; height: 72px;
+      display: grid; place-items: center;
+      border-radius: 18px;
       color: white;
-      font-size: 38px;
-      background: linear-gradient(145deg, #8422ec, #4e16d4);
-      transform: rotate(-5deg);
-      box-shadow: 0 12px 24px rgba(91,30,207,.2);
+      font-size: 34px;
+      background: #5268db;
     }
-
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(27px, 4vw, 39px);
-      letter-spacing: -.8px;
-    }
-
-    .hero p {
-      margin: 0;
-      font-size: clamp(15px, 2vw, 19px);
-      font-weight: 550;
-      color: #26345f;
-    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(27px, 4vw, 37px); letter-spacing: -.7px; }
+    .hero p { margin: 0; font-size: clamp(15px, 2vw, 18px); color: #aebbd3; }
 
     .panel {
       margin-top: 20px;
       padding: 24px;
-      border: 1px solid rgba(255,255,255,.95);
-      border-radius: 24px;
+      border: 1px solid #34425f;
+      border-radius: 20px;
       background: var(--surface);
       box-shadow: var(--shadow);
     }
-
     .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      display: flex; align-items: center; gap: 12px;
       margin: 0 0 18px;
-      font-size: clamp(23px, 3vw, 31px);
-      letter-spacing: -.5px;
+      font-size: clamp(23px, 3vw, 30px);
+      letter-spacing: -.4px;
     }
-
     .heading-icon {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      color: white;
-      background: var(--ink);
-      border-radius: 50%;
-      font-size: 16px;
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      color: white; background: #5268db;
+      border-radius: 11px; font-size: 16px;
     }
-
     .player-frame {
-      width: 100%;
-      max-height: 620px;
-      display: block;
+      width: 100%; max-height: 620px; display: block;
       aspect-ratio: 16 / 9;
-      background: #11131a;
-      border-radius: 16px;
-      object-fit: contain;
+      background: #080d17; border-radius: 14px; object-fit: contain;
     }
-
     .play-button {
-      width: 100%;
-      min-height: 60px;
-      margin-top: 14px;
-      border: 0;
-      border-radius: 15px;
-      color: white;
-      background: linear-gradient(100deg, #7818e8, #5012d5);
-      box-shadow: 0 8px 18px rgba(104,24,223,.18);
-      font: inherit;
-      font-size: 19px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform .18s ease, filter .18s ease;
+      width: 100%; min-height: 58px; margin-top: 14px;
+      border: 0; border-radius: 12px; color: white;
+      background: #5268db; font: inherit; font-size: 18px;
+      font-weight: 800; cursor: pointer;
+      transition: filter .18s ease, transform .18s ease;
     }
-
-    .play-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .play-button:active { transform: translateY(0); }
-
+    .play-button:hover { filter: brightness(1.1); transform: translateY(-1px); }
     .status {
-      min-height: 46px;
-      margin: 12px 0 0;
-      padding: 12px 15px;
-      border-radius: 12px;
-      color: #4b1ab7;
-      background: #f0edff;
-      font-size: 14px;
-      font-weight: 650;
+      min-height: 46px; margin: 12px 0 0; padding: 12px 15px;
+      border-radius: 11px; color: #c5d0f9;
+      background: #293653; font-size: 14px; font-weight: 600;
     }
 
-    .gallery-heading {
-      margin: 30px 0 12px;
-      font-size: 25px;
-    }
-
+    .gallery-heading { margin: 30px 0 12px; font-size: 25px; }
     .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px; margin-top: 16px;
     }
-
     .video-card {
-      min-width: 0;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      background: white;
-      box-shadow: 0 8px 24px rgba(40,50,110,.06);
-      transition: transform .18s ease, box-shadow .18s ease;
+      min-width: 0; overflow: hidden;
+      border: 1px solid #34425f; border-radius: 16px;
+      background: #202c46; box-shadow: 0 6px 18px rgba(0,0,0,.12);
+      transition: transform .18s ease, border-color .18s ease;
     }
-
-    .video-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 28px rgba(40,50,110,.12);
-    }
-
+    .video-card:hover { transform: translateY(-2px); border-color: #6578a0; }
     .thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #20243a, #424b72);
-      cursor: pointer;
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      overflow: hidden; display: grid; place-items: center;
+      background: #10192b; cursor: pointer;
     }
-
-    .thumb video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
+    .thumb video { width: 100%; height: 100%; object-fit: cover; }
     .thumb-play {
-      position: absolute;
-      display: grid;
-      place-items: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      color: white;
-      background: rgba(91,25,211,.88);
-      box-shadow: 0 4px 16px rgba(0,0,0,.22);
-      pointer-events: none;
-      font-size: 19px;
+      position: absolute; display: grid; place-items: center;
+      width: 48px; height: 48px; border-radius: 50%;
+      color: white; background: rgba(82,104,219,.92);
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+      pointer-events: none; font-size: 19px;
     }
-
-    .card-content { padding: 14px; }
-
+    .card-content { padding: 15px; }
     .video-domain {
-      margin: 0 0 6px;
-      color: var(--purple);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .4px;
-      text-transform: uppercase;
+      margin: 0 0 6px; color: #9aaaff; font-size: 12px;
+      font-weight: 800; letter-spacing: .4px; text-transform: uppercase;
     }
-
     .video-card h3 {
-      margin: 0 0 12px;
-      color: var(--ink);
-      font-size: 17px;
-      line-height: 1.35;
-      overflow-wrap: anywhere;
+      margin: 0 0 12px; color: var(--ink);
+      font-size: 17px; line-height: 1.35; overflow-wrap: anywhere;
     }
-
-    .card-actions {
-      display: flex;
-      gap: 9px;
-    }
-
+    .card-actions { display: flex; gap: 9px; }
     .watch-button, .share-button {
-      flex: 1;
-      padding: 10px 12px;
-      border: 0;
-      border-radius: 9px;
-      font: inherit;
-      font-size: 13px;
-      font-weight: 750;
-      cursor: pointer;
+      flex: 1; padding: 10px 12px; border: 1px solid #3c4b6b;
+      border-radius: 9px; font: inherit; font-size: 13px;
+      font-weight: 750; cursor: pointer;
     }
-
-    .watch-button {
-      color: white;
-      background: var(--purple);
-    }
-
-    .share-button {
-      color: #4f1ac0;
-      background: #eee9ff;
-    }
+    .watch-button { color: white; background: #5268db; border-color: #5268db; }
+    .share-button { color: #c9d3ff; background: #2a3857; }
+    .watch-button:hover, .share-button:hover { filter: brightness(1.12); }
 
     .empty-state {
-      grid-column: 1 / -1;
-      padding: 25px;
-      border: 1px dashed #cbd2ec;
-      border-radius: 14px;
-      color: var(--muted);
-      text-align: center;
-      background: #fafbff;
+      grid-column: 1 / -1; padding: 25px;
+      border: 1px dashed #475675; border-radius: 14px;
+      color: var(--muted); text-align: center; background: #1b2740;
     }
-
     .info {
-      margin-top: 24px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: #fafbff;
+      margin-top: 24px; padding: 20px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: #202c46;
     }
-
     .info h3 { margin: 0 0 7px; }
     .info p { margin: 0; color: var(--muted); line-height: 1.6; }
-
-    footer {
-      padding: 28px 10px 0;
-      color: var(--muted);
-      text-align: center;
-      font-size: 13px;
-    }
+    footer { padding: 28px 10px 0; color: var(--muted); text-align: center; font-size: 13px; }
 
     @media (max-width: 760px) {
       .nav { flex-wrap: wrap; min-height: auto; gap: 12px; }
@@ -396,18 +245,42 @@
       .page { margin-top: 18px; padding: 0 13px; }
       .hero { padding: 24px 20px; gap: 16px; }
       .hero-icon { width: 58px; height: 58px; flex-basis: 58px; font-size: 29px; }
-      .panel { padding: 16px; border-radius: 19px; }
+      .panel { padding: 16px; border-radius: 18px; }
     }
-
     @media (max-width: 430px) {
       .brand { font-size: 22px; gap: 8px; }
-      .brand-mark { width: 35px; height: 35px; border-radius: 11px; }
+      .brand-mark { width: 35px; height: 35px; border-radius: 10px; }
       .search-wrap { width: 100%; order: 2; }
       .nav-links { gap: 15px; font-size: 13px; }
       .hero { align-items: flex-start; }
       .hero-icon { display: none; }
       .gallery { grid-template-columns: 1fr; }
     }
+
+
+    .file-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .file-meta span { display: inline-flex; align-items: center; gap: 5px; }
+    .video-card h3 { font-weight: 700; }
+    .video-card .card-content { padding: 16px; }
+    .video-card { border-radius: 15px; }
+    .thumb { border-bottom: 1px solid var(--line); }
+    .section-heading { font-weight: 750; }
+    .gallery-heading { font-weight: 750; }
+    @media (max-width: 560px) {
+      .nav { padding: 12px 16px; }
+      .page { padding: 0 10px; }
+      .hero { border-radius: 16px; }
+      .panel { padding: 14px; }
+    }
+
   </style>
 
   
@@ -452,7 +325,7 @@ _Hasync.push(['Histats.track_hits', '']);
       </div>
 
       <div class="search-wrap">
-        <input class="search" id="search" type="search" placeholder="Search videos..." aria-label="Search videos">
+        <input class="search" id="search" type="search" placeholder="Cari video..." aria-label="Search videos">
       </div>
     </nav>
   </div>
@@ -461,35 +334,35 @@ _Hasync.push(['Histats.track_hits', '']);
     <section class="hero" aria-label="Welcome">
       <div class="hero-icon" aria-hidden="true">▶</div>
       <div>
-        <h1>Welcome to mozafil.click</h1>
-        <p>Discover, watch, and share your favorite videos.</p>
+        <h1>mozafil.click</h1>
+        <p>Video sharing and file library</p>
       </div>
     </section>
 
     <section class="panel" id="featured">
       <h2 class="section-heading">
         <span class="heading-icon" aria-hidden="true">▶</span>
-        <span id="videoTitle">Featured Video</span>
+        <span id="videoTitle">Video Pilihan</span>
       </h2>
 
       <video id="myVideo" class="player-frame" controls playsinline preload="metadata">
         Your browser does not support HTML5 video.
       </video>
 
-      <button class="play-button" id="playButton" type="button">▶ PLAY VIDEO</button>
-      <p class="status" id="status" role="status" aria-live="polite">Select a video from the gallery to start watching.</p>
+      <button class="play-button" id="playButton" type="button">▶ PUTAR VIDEO</button>
+      <p class="status" id="status" role="status" aria-live="polite">Pilih video dari daftar untuk mulai menonton.</p>
     </section>
 
     <section id="videos">
-      <h2 class="gallery-heading">Explore Videos</h2>
+      <h2 class="gallery-heading">File Library</h2>
       <div class="gallery" id="gallery">
-        <div class="empty-state">Loading videos...</div>
+        <div class="empty-state">Memuat video...</div>
       </div>
     </section>
 
     <section class="info">
-      <h3>About mozafil.click</h3>
-      <p>Your place to discover and enjoy videos. Select a video to watch it, or use the share button to send its link to others.</p>
+      <h3>About this file library</h3>
+      <p>Browse the available video files, open a video to watch it, or copy its share link.</p>
     </section>
 
     <footer>© <span id="year"></span> mozafil.click. All rights reserved.</footer>
@@ -568,7 +441,7 @@ _Hasync.push(['Histats.track_hits', '']);
         .from("videos")
         .getPublicUrl(item.file_path).data.publicUrl;
 
-      document.getElementById("videoTitle").textContent = item.title || "Featured Video";
+      document.getElementById("videoTitle").textContent = item.title || "Video Pilihan";
       setStatus("Loading video...");
 
       video.pause();
@@ -602,7 +475,7 @@ _Hasync.push(['Histats.track_hits', '']);
       thumb.className = "thumb";
       thumb.setAttribute("role", "button");
       thumb.setAttribute("tabindex", "0");
-      thumb.setAttribute("aria-label", "Watch " + (item.title || "video"));
+      thumb.setAttribute("aria-label", "Tonton " + (item.title || "video"));
 
       const preview = document.createElement("video");
       preview.src = publicUrl;
@@ -633,12 +506,12 @@ preview.setAttribute("aria-hidden", "true");
       const watch = document.createElement("button");
       watch.className = "watch-button";
       watch.type = "button";
-      watch.textContent = "Watch";
+      watch.textContent = "Tonton";
 
       const share = document.createElement("button");
       share.className = "share-button";
       share.type = "button";
-      share.textContent = "↗ Share";
+      share.textContent = "↗ Bagikan";
 
       const openVideo = () => selectVideo(item);
       thumb.addEventListener("click", openVideo);
@@ -662,7 +535,7 @@ preview.setAttribute("aria-hidden", "true");
     }
 
     async function loadVideos() {
-      gallery.innerHTML = '<div class="empty-state">Loading videos...</div>';
+      gallery.innerHTML = '<div class="empty-state">Memuat video...</div>';
 
       const { data, error } = await db
         .from("videos")
