@@ -607,9 +607,9 @@ _Hasync.push(['Histats.track_hits', '']);
       const preview = document.createElement("video");
       preview.src = publicUrl;
       preview.muted = true;
-      preview.playsInline = true;
-      preview.preload = "none";
-      preview.setAttribute("aria-hidden", "true");
+preview.playsInline = true;
+preview.preload = "auto";
+preview.setAttribute("aria-hidden", "true");
 
       const playIcon = document.createElement("span");
       playIcon.className = "thumb-play";
