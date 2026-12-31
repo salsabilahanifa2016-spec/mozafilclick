@@ -1,289 +1,317 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#15213a">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15213a">
+<title>mozafil.click | Watch and Share Videos</title>
+<meta name="description" content="Browse, watch, and share video files on mozafil.click.">
+<link rel="canonical" href="https://mozafil.click/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mozafil.click">
+<meta property="og:title" content="mozafil.click | Watch and Share Videos">
+<meta property="og:description" content="Watch and share your favorite videos easily.">
+<meta property="og:url" content="https://mozafil.click/">
+<meta name="twitter:card" content="summary">
 
-  <title>mozafil.click | Watch and Share Videos</title>
-  <meta name="description" content="Browse, watch, and share video files on mozafil.click.">
+<style>
+:root {
+  --ink:#e6ebf5;
+  --muted:#9aa8c2;
+  --page:#15213a;
+  --surface:#202c46;
+  --line:#34425f;
+  --purple:#5268db;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  background:var(--page);
+}
+a { color:inherit; text-decoration:none; }
 
-  <link rel="canonical" href="https://mozafil.click/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="mozafil.click">
-  <meta property="og:title" content="mozafil.click | Watch and Share Videos">
-  <meta property="og:description" content="Watch and share your favorite videos easily.">
-  <meta property="og:url" content="https://mozafil.click/">
+.topbar {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#17233c;
+  border-bottom:1px solid #2a3854;
+}
+.nav {
+  max-width:1180px;
+  min-height:70px;
+  margin:auto;
+  padding:12px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:27px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.brand-mark {
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  background:var(--purple);
+  border-radius:9px;
+  color:white;
+}
+.brand-name span { color:#9aaaff; }
+.nav-links {
+  display:flex;
+  gap:22px;
+  color:#c3cde0;
+  font-weight:650;
+}
+.nav-links a:hover { color:white; }
+.search-wrap { width:min(280px,30vw); }
+.search {
+  width:100%;
+  padding:12px 15px;
+  border:1px solid #3a4968;
+  border-radius:8px;
+  outline:none;
+  color:var(--ink);
+  background:var(--surface);
+  font:inherit;
+}
+.search:focus { border-color:#8495ff; }
+.search::placeholder { color:#8d9ab4; }
 
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="mozafil.click | Watch and Share Videos">
-  <meta name="twitter:description" content="Watch and share your favorite videos easily.">
+.page {
+  max-width:1050px;
+  margin:25px auto 45px;
+  padding:0 20px;
+}
+.hero {
+  padding:22px 25px;
+  margin-bottom:18px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+.hero h1 { margin:0 0 5px; font-size:27px; }
+.hero p { margin:0; color:var(--muted); }
 
-  <style>
+.panel {
+  padding:20px;
+  margin-bottom:22px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+.section-heading {
+  margin:0 0 16px;
+  font-size:22px;
+}
+.player-frame {
+  width:100%;
+  max-height:600px;
+  display:block;
+  aspect-ratio:16/9;
+  background:#080d17;
+  border-radius:8px;
+  object-fit:contain;
+}
+.play-button {
+  width:100%;
+  min-height:48px;
+  margin-top:12px;
+  border:0;
+  border-radius:8px;
+  color:white;
+  background:var(--purple);
+  font:inherit;
+  font-weight:800;
+  cursor:pointer;
+}
+.status {
+  margin:12px 0 0;
+  padding:11px 13px;
+  border-radius:7px;
+  color:#c5d0f9;
+  background:#293653;
+  font-size:13px;
+}
 
-    :root {
-      --ink: #e6ebf5;
-      --muted: #9aa8c2;
-      --purple: #7c8cff;
-      --purple-dark: #6677e8;
-      --blue: #45c6e8;
-      --surface: #202c46;
-      --page: #15213a;
-      --line: #34425f;
-      --shadow: 0 12px 28px rgba(0,0,0,.18);
-    }
+.gallery-heading {
+  margin:25px 0 12px;
+  font-size:22px;
+}
+.gallery {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  width:100%;
+}
+.video-card {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  width:100%;
+  min-width:0;
+  padding:11px;
+  background:#202c46;
+  border:1px solid var(--line);
+  border-radius:8px;
+  transition:background .15s ease;
+}
+.video-card:hover {
+  background:#293957;
+  border-color:#6578a0;
+}
+.thumb {
+  flex:0 0 145px;
+  width:145px;
+  height:82px;
+  position:relative;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background:#10192b;
+  border-radius:6px;
+  cursor:pointer;
+}
+.thumb video {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.thumb-play {
+  position:absolute;
+  display:grid;
+  place-items:center;
+  width:37px;
+  height:37px;
+  border-radius:50%;
+  color:white;
+  background:rgba(82,104,219,.92);
+  pointer-events:none;
+}
+.card-content {
+  flex:1;
+  min-width:0;
+  padding:3px 0;
+}
+.video-domain {
+  margin:0 0 5px;
+  color:#9aaaff;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+.video-card h3 {
+  margin:0 0 10px;
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.file-meta {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px 13px;
+  margin:0 0 9px;
+  color:var(--muted);
+  font-size:11px;
+}
+.card-actions {
+  display:flex;
+  gap:8px;
+}
+.watch-button,.share-button {
+  padding:7px 13px;
+  border:1px solid #3c4b6b;
+  border-radius:6px;
+  font:inherit;
+  font-size:12px;
+  font-weight:750;
+  cursor:pointer;
+}
+.watch-button {
+  color:white;
+  background:var(--purple);
+  border-color:var(--purple);
+}
+.share-button {
+  color:#c9d3ff;
+  background:#2a3857;
+}
+.watch-button:hover,.share-button:hover {
+  filter:brightness(1.15);
+}
+.empty-state {
+  width:100%;
+  padding:25px;
+  border:1px dashed #475675;
+  border-radius:9px;
+  color:var(--muted);
+  text-align:center;
+  background:#1b2740;
+}
+.info {
+  margin-top:22px;
+  padding:17px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:var(--surface);
+}
+.info h3 { margin:0 0 7px; }
+.info p { margin:0; color:var(--muted); line-height:1.6; }
+footer {
+  padding:25px 10px 0;
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+}
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      background: var(--page);
-      min-height: 100vh;
-    }
-    a { color: inherit; }
+@media(max-width:650px) {
+  .nav {
+    flex-wrap:wrap;
+    gap:10px;
+    padding:11px 14px;
+  }
+  .brand { font-size:22px; }
+  .brand-mark { width:35px; height:35px; }
+  .nav-links {
+    order:3;
+    width:100%;
+    justify-content:center;
+    font-size:13px;
+  }
+  .search-wrap {
+    width:100%;
+    order:2;
+  }
+  .page { padding:0 10px; margin-top:15px; }
+  .panel { padding:13px; }
+  .video-card { gap:9px; padding:8px; }
+  .thumb {
+    flex-basis:105px;
+    width:105px;
+    height:68px;
+  }
+  .video-card h3 { font-size:13px; margin-bottom:7px; }
+  .watch-button,.share-button {
+    padding:6px 8px;
+    font-size:11px;
+  }
+}
+</style>
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: #17233c;
-      border-bottom: 1px solid #2a3854;
-    }
-    .nav {
-      max-width: 1180px;
-      min-height: 76px;
-      margin: auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      white-space: nowrap;
-      font-size: clamp(23px, 3vw, 32px);
-      font-weight: 800;
-      letter-spacing: -.6px;
-    }
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      color: #fff;
-      background: #5268db;
-      border-radius: 12px;
-      font-size: 20px;
-    }
-    .brand-name span { color: #9aaaff; }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      font-weight: 650;
-      color: #c3cde0;
-    }
-    .nav-links a { text-decoration: none; padding: 12px 2px; }
-    .nav-links a:hover { color: #fff; }
-
-    .search-wrap { width: min(270px, 25vw); position: relative; }
-    .search-wrap::before {
-      content: "⌕";
-      position: absolute;
-      left: 15px;
-      top: 5px;
-      color: #9aa8c2;
-      font-size: 27px;
-      pointer-events: none;
-    }
-    .search {
-      width: 100%;
-      padding: 13px 16px 13px 43px;
-      border: 1px solid #3a4968;
-      border-radius: 12px;
-      outline: none;
-      color: var(--ink);
-      background: #202c46;
-      font: inherit;
-    }
-    .search::placeholder { color: #8d9ab4; }
-    .search:focus { border-color: #8495ff; box-shadow: 0 0 0 3px rgba(124,140,255,.12); }
-
-    .page { max-width: 1120px; margin: 26px auto 48px; padding: 0 22px; }
-    .hero {
-      min-height: 145px;
-      padding: 30px 34px;
-      border: 1px solid #34425f;
-      border-radius: 20px;
-      background: #202c46;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      overflow: hidden;
-      position: relative;
-    }
-    .hero-icon {
-      flex: 0 0 72px;
-      width: 72px; height: 72px;
-      display: grid; place-items: center;
-      border-radius: 18px;
-      color: white;
-      font-size: 34px;
-      background: #5268db;
-    }
-    .hero h1 { margin: 0 0 8px; font-size: clamp(27px, 4vw, 37px); letter-spacing: -.7px; }
-    .hero p { margin: 0; font-size: clamp(15px, 2vw, 18px); color: #aebbd3; }
-
-    .panel {
-      margin-top: 20px;
-      padding: 24px;
-      border: 1px solid #34425f;
-      border-radius: 20px;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
-    .section-heading {
-      display: flex; align-items: center; gap: 12px;
-      margin: 0 0 18px;
-      font-size: clamp(23px, 3vw, 30px);
-      letter-spacing: -.4px;
-    }
-    .heading-icon {
-      width: 38px; height: 38px;
-      display: grid; place-items: center;
-      color: white; background: #5268db;
-      border-radius: 11px; font-size: 16px;
-    }
-    .player-frame {
-      width: 100%; max-height: 620px; display: block;
-      aspect-ratio: 16 / 9;
-      background: #080d17; border-radius: 14px; object-fit: contain;
-    }
-    .play-button {
-      width: 100%; min-height: 58px; margin-top: 14px;
-      border: 0; border-radius: 12px; color: white;
-      background: #5268db; font: inherit; font-size: 18px;
-      font-weight: 800; cursor: pointer;
-      transition: filter .18s ease, transform .18s ease;
-    }
-    .play-button:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .status {
-      min-height: 46px; margin: 12px 0 0; padding: 12px 15px;
-      border-radius: 11px; color: #c5d0f9;
-      background: #293653; font-size: 14px; font-weight: 600;
-    }
-
-    .gallery-heading { margin: 30px 0 12px; font-size: 25px; }
-    .gallery {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px; margin-top: 16px;
-    }
-    .video-card {
-      min-width: 0; overflow: hidden;
-      border: 1px solid #34425f; border-radius: 16px;
-      background: #202c46; box-shadow: 0 6px 18px rgba(0,0,0,.12);
-      transition: transform .18s ease, border-color .18s ease;
-    }
-    .video-card:hover { transform: translateY(-2px); border-color: #6578a0; }
-    .thumb {
-      position: relative; width: 100%; aspect-ratio: 16 / 9;
-      overflow: hidden; display: grid; place-items: center;
-      background: #10192b; cursor: pointer;
-    }
-    .thumb video { width: 100%; height: 100%; object-fit: cover; }
-    .thumb-play {
-      position: absolute; display: grid; place-items: center;
-      width: 48px; height: 48px; border-radius: 50%;
-      color: white; background: rgba(82,104,219,.92);
-      box-shadow: 0 4px 16px rgba(0,0,0,.25);
-      pointer-events: none; font-size: 19px;
-    }
-    .card-content { padding: 15px; }
-    .video-domain {
-      margin: 0 0 6px; color: #9aaaff; font-size: 12px;
-      font-weight: 800; letter-spacing: .4px; text-transform: uppercase;
-    }
-    .video-card h3 {
-      margin: 0 0 12px; color: var(--ink);
-      font-size: 17px; line-height: 1.35; overflow-wrap: anywhere;
-    }
-    .card-actions { display: flex; gap: 9px; }
-    .watch-button, .share-button {
-      flex: 1; padding: 10px 12px; border: 1px solid #3c4b6b;
-      border-radius: 9px; font: inherit; font-size: 13px;
-      font-weight: 750; cursor: pointer;
-    }
-    .watch-button { color: white; background: #5268db; border-color: #5268db; }
-    .share-button { color: #c9d3ff; background: #2a3857; }
-    .watch-button:hover, .share-button:hover { filter: brightness(1.12); }
-
-    .empty-state {
-      grid-column: 1 / -1; padding: 25px;
-      border: 1px dashed #475675; border-radius: 14px;
-      color: var(--muted); text-align: center; background: #1b2740;
-    }
-    .info {
-      margin-top: 24px; padding: 20px;
-      border: 1px solid var(--line); border-radius: 16px;
-      background: #202c46;
-    }
-    .info h3 { margin: 0 0 7px; }
-    .info p { margin: 0; color: var(--muted); line-height: 1.6; }
-    footer { padding: 28px 10px 0; color: var(--muted); text-align: center; font-size: 13px; }
-
-    @media (max-width: 760px) {
-      .nav { flex-wrap: wrap; min-height: auto; gap: 12px; }
-      .nav-links { order: 3; width: 100%; justify-content: center; gap: 22px; font-size: 14px; }
-      .search-wrap { width: min(240px, 45vw); margin-left: auto; }
-      .page { margin-top: 18px; padding: 0 13px; }
-      .hero { padding: 24px 20px; gap: 16px; }
-      .hero-icon { width: 58px; height: 58px; flex-basis: 58px; font-size: 29px; }
-      .panel { padding: 16px; border-radius: 18px; }
-    }
-    @media (max-width: 430px) {
-      .brand { font-size: 22px; gap: 8px; }
-      .brand-mark { width: 35px; height: 35px; border-radius: 10px; }
-      .search-wrap { width: 100%; order: 2; }
-      .nav-links { gap: 15px; font-size: 13px; }
-      .hero { align-items: flex-start; }
-      .hero-icon { display: none; }
-      .gallery { grid-template-columns: 1fr; }
-    }
-
-
-    .file-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 14px;
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-    .file-meta span { display: inline-flex; align-items: center; gap: 5px; }
-    .video-card h3 { font-weight: 700; }
-    .video-card .card-content { padding: 16px; }
-    .video-card { border-radius: 15px; }
-    .thumb { border-bottom: 1px solid var(--line); }
-    .section-heading { font-weight: 750; }
-    .gallery-heading { font-weight: 750; }
-    @media (max-width: 560px) {
-      .nav { padding: 12px 16px; }
-      .page { padding: 0 10px; }
-      .hero { border-radius: 16px; }
-      .panel { padding: 14px; }
-    }
-
-  </style>
-
-  
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- Histats.com START -->
@@ -301,314 +329,338 @@ _Hasync.push(['Histats.track_hits', '']);
 })();
 </script>
 <noscript>
-  <a href="/" target="_blank">
-    <img src="//sstatic1.histats.com/0.gif?5068927&101" alt="web stats analysis" border="0">
-  </a>
+<a href="/" target="_blank">
+<img src="//sstatic1.histats.com/0.gif?5068927&101" alt="web stats analysis" border="0">
+</a>
 </noscript>
 <!-- Histats.com END -->
-
 </head>
 
-
 <body>
-  <div class="topbar">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="mozafil.click home">
-        <span class="brand-mark">▶</span>
-        <span class="brand-name">mozafil<span>.click</span></span>
-      </a>
+<header class="topbar">
+  <nav class="nav">
+    <a class="brand" href="#home">
+      <span class="brand-mark">▶</span>
+      <span class="brand-name">mozafil<span>.click</span></span>
+    </a>
 
-      <div class="nav-links">
-        <a href="#home">Home</a>
-        <a href="#videos">Videos</a>
-        <a href="#featured">Featured</a>
-      </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#videos">Videos</a>
+    </div>
 
-      <div class="search-wrap">
-        <input class="search" id="search" type="search" placeholder="Search videos..." aria-label="Search videos">
-      </div>
-    </nav>
-  </div>
+    <div class="search-wrap">
+      <input class="search" id="search" type="search"
+        placeholder="Search videos..." aria-label="Search videos">
+    </div>
+  </nav>
+</header>
 
-  <main class="page" id="home">
-    <section class="hero" aria-label="Welcome">
-      <div class="hero-icon" aria-hidden="true">▶</div>
-      <div>
-        <h1>mozafil.click</h1>
-        <p>Video sharing and file library</p>
-      </div>
-    </section>
+<main class="page" id="home">
 
-    <section class="panel" id="featured">
-      <h2 class="section-heading">
-        <span class="heading-icon" aria-hidden="true">▶</span>
-        <span id="videoTitle">Featured Video</span>
-      </h2>
+  <section class="hero">
+    <h1>mozafil.click</h1>
+    <p>Video sharing and file library</p>
+  </section>
 
-      <video id="myVideo" class="player-frame" controls playsinline preload="metadata">
-        Your browser does not support HTML5 video.
-      </video>
+  <section class="panel" id="featured">
+    <h2 class="section-heading" id="videoTitle">Featured Video</h2>
 
-      <button class="play-button" id="playButton" type="button">▶ PLAY VIDEO</button>
-      <p class="status" id="status" role="status" aria-live="polite">Select a video from the list to start watching.</p>
-    </section>
+    <video id="myVideo" class="player-frame"
+      controls playsinline preload="metadata">
+      Your browser does not support HTML5 video.
+    </video>
 
-    <section id="videos">
-      <h2 class="gallery-heading">File Library</h2>
-      <div class="gallery" id="gallery">
-        <div class="empty-state">Loading videos...</div>
-      </div>
-    </section>
+    <button class="play-button" id="playButton" type="button">
+      ▶ PLAY VIDEO
+    </button>
 
-    <section class="info">
-      <h3>About this file library</h3>
-      <p>Browse the available video files, open a video to watch it, or copy its share link.</p>
-    </section>
+    <p class="status" id="status" role="status" aria-live="polite">
+      Select a video from the list to start watching.
+    </p>
+  </section>
 
-    <footer>© <span id="year"></span> mozafil.click. All rights reserved.</footer>
-  </main>
+  <section id="videos">
+    <h2 class="gallery-heading">File Library</h2>
+    <div class="gallery" id="gallery">
+      <div class="empty-state">Loading videos...</div>
+    </div>
+  </section>
 
-  <script>
-    // Supabase connection: keep the existing project and public publishable key.
-    const SUPABASE_URL = "https://caozpvkxlribhnxtxcig.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_hGqAPlEVvPs0kAddw4RXhQ_exdtZJH7";
+  <section class="info">
+    <h3>About this file library</h3>
+    <p>Browse video files, watch videos, or copy their share links.</p>
+  </section>
 
-    // New public website address used for every newly copied video link.
-    const PAGE_URL = "https://mozafil.click/";
+  <footer>© <span id="year"></span> mozafil.click. All rights reserved.</footer>
+</main>
 
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const video = document.getElementById("myVideo");
-    const gallery = document.getElementById("gallery");
-    const statusText = document.getElementById("status");
+<script>
+const SUPABASE_URL = "https://caozpvkxlribhnxtxcig.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hGqAPlEVvPs0kAddw4RXhQ_exdtZJH7";
+const PAGE_URL = "https://mozafil.click/";
 
-    let videoList = [];
-    let activeVideo = null;
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const video = document.getElementById("myVideo");
+const gallery = document.getElementById("gallery");
+const statusText = document.getElementById("status");
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+let videoList = [];
+let activeVideo = null;
 
-    function setStatus(message) {
-      statusText.textContent = message;
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function setStatus(message) {
+  statusText.textContent = message;
+}
+
+async function playVideo() {
+  if (!activeVideo || !video.src) {
+    setStatus("Please select a video from the list first.");
+    return;
+  }
+  try {
+    await video.play();
+  } catch (error) {
+    setStatus("Please press the play control on the video player.");
+  }
+}
+
+function createShareLink(item) {
+  const link = new URL(PAGE_URL);
+  link.searchParams.set("video", item.id);
+  return link.toString();
+}
+
+async function copyShareLink(item) {
+  const link = createShareLink(item);
+  try {
+    await navigator.clipboard.writeText(link);
+    setStatus("Link copied successfully. You can now share it.");
+  } catch (error) {
+    const field = document.createElement("textarea");
+    field.value = link;
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+
+    if (copied) {
+      setStatus("Link copied successfully. You can now share it.");
+    } else {
+      window.prompt("Copy this video link:", link);
     }
+  }
+}
 
-    async function playVideo() {
-      if (!activeVideo || !video.src) {
-        setStatus("Please select a video from the gallery first.");
-        return;
-      }
+function getPublicUrl(item) {
+  return db.storage.from("videos").getPublicUrl(item.file_path).data.publicUrl;
+}
 
-      try {
-        await video.play();
-      } catch (error) {
-        setStatus("Playback could not start. Please press the play control on the video player.");
-      }
+function selectVideo(item) {
+  activeVideo = item;
+  const publicUrl = getPublicUrl(item);
+
+  document.getElementById("videoTitle").textContent =
+    item.title || "Featured Video";
+
+  setStatus("Loading video...");
+  video.pause();
+  video.src = publicUrl;
+  video.load();
+
+  video.onloadedmetadata = () => {
+    setStatus("Video is ready: " + (item.title || "Untitled video"));
+  };
+
+  video.onerror = () => {
+    setStatus("Unable to load this video. Please try another video.");
+  };
+
+  document.getElementById("featured").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+  const link = createShareLink(item);
+  history.replaceState(null, "", link);
+}
+
+function createVideoCard(item, index) {
+  const publicUrl = getPublicUrl(item);
+
+  const card = document.createElement("article");
+  card.className = "video-card";
+  card.dataset.name = (item.title || "").toLowerCase();
+
+  const thumb = document.createElement("div");
+  thumb.className = "thumb";
+  thumb.setAttribute("role", "button");
+  thumb.setAttribute("tabindex", "0");
+  thumb.setAttribute("aria-label", "Watch " + (item.title || "video"));
+
+  const preview = document.createElement("video");
+  preview.src = publicUrl;
+  preview.muted = true;
+  preview.playsInline = true;
+  preview.preload = "metadata";
+  preview.setAttribute("aria-hidden", "true");
+
+  const playIcon = document.createElement("span");
+  playIcon.className = "thumb-play";
+  playIcon.textContent = "▶";
+
+  thumb.append(preview, playIcon);
+
+  const content = document.createElement("div");
+  content.className = "card-content";
+
+  const domain = document.createElement("p");
+  domain.className = "video-domain";
+  domain.textContent = "VIDEO FILE • " + String(index + 1).padStart(2, "0");
+
+  const title = document.createElement("h3");
+  title.textContent = item.title || "Untitled video";
+
+  const meta = document.createElement("div");
+  meta.className = "file-meta";
+
+  const fileInfo = document.createElement("span");
+  fileInfo.textContent = "mozafil.click";
+
+  const dateInfo = document.createElement("span");
+  const date = new Date(item.created_at);
+  dateInfo.textContent = isNaN(date.getTime())
+    ? "Video file"
+    : date.toLocaleDateString("id-ID");
+
+  meta.append(fileInfo, dateInfo);
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
+  const watch = document.createElement("button");
+  watch.className = "watch-button";
+  watch.type = "button";
+  watch.textContent = "▶ Watch";
+
+  const share = document.createElement("button");
+  share.className = "share-button";
+  share.type = "button";
+  share.textContent = "↗ Share";
+
+  const openVideo = () => selectVideo(item);
+
+  thumb.addEventListener("click", openVideo);
+  thumb.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openVideo();
     }
+  });
 
-    function createShareLink(item) {
-      const link = new URL(PAGE_URL);
-      link.searchParams.set("video", item.id);
-      return link.toString();
+  watch.addEventListener("click", openVideo);
+  share.addEventListener("click", event => {
+    event.stopPropagation();
+    copyShareLink(item);
+  });
+
+  actions.append(watch, share);
+  content.append(domain, title, meta, actions);
+  card.append(thumb, content);
+
+  return card;
+}
+
+async function loadVideos() {
+  gallery.innerHTML = '<div class="empty-state">Loading videos...</div>';
+
+  const { data, error } = await db
+    .from("videos")
+    .select("id,title,file_path,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    gallery.innerHTML = "";
+    const message = document.createElement("div");
+    message.className = "empty-state";
+    message.textContent = "Unable to load videos: " + error.message;
+    gallery.appendChild(message);
+    setStatus("The video library could not be loaded.");
+    return;
+  }
+
+  videoList = data || [];
+  gallery.innerHTML = "";
+
+  if (videoList.length === 0) {
+    gallery.innerHTML =
+      '<div class="empty-state">No videos have been uploaded yet.</div>';
+    return;
+  }
+
+  videoList.forEach((item, index) => {
+    gallery.appendChild(createVideoCard(item, index));
+  });
+
+  const sharedVideoId =
+    new URLSearchParams(window.location.search).get("video");
+
+  if (sharedVideoId) {
+    const selected = videoList.find(
+      item => String(item.id) === sharedVideoId
+    );
+
+    if (selected) {
+      selectVideo(selected);
+    } else {
+      setStatus("The shared video could not be found.");
     }
+  }
+}
 
-    async function copyShareLink(item) {
-      const link = createShareLink(item);
+function searchVideos() {
+  const keyword = document.getElementById("search")
+    .value.trim().toLowerCase();
 
-      try {
-        await navigator.clipboard.writeText(link);
-        setStatus("Link copied successfully. You can now share it.");
-      } catch (error) {
-        const field = document.createElement("textarea");
-        field.value = link;
-        field.style.position = "fixed";
-        field.style.opacity = "0";
-        document.body.appendChild(field);
-        field.select();
+  let visibleCount = 0;
 
-        const copied = document.execCommand("copy");
-        field.remove();
+  document.querySelectorAll(".video-card").forEach(card => {
+    const matches = card.dataset.name.includes(keyword);
+    card.style.display = matches ? "flex" : "none";
+    if (matches) visibleCount++;
+  });
 
-        if (copied) {
-          setStatus("Link copied successfully. You can now share it.");
-        } else {
-          window.prompt("Copy this video link:", link);
-        }
-      }
+  let empty = document.getElementById("noSearchResults");
+
+  if (visibleCount === 0 && videoList.length > 0) {
+    if (!empty) {
+      empty = document.createElement("div");
+      empty.id = "noSearchResults";
+      empty.className = "empty-state";
+      empty.textContent = "No videos match your search.";
+      gallery.appendChild(empty);
     }
+  } else if (empty) {
+    empty.remove();
+  }
+}
 
-    function selectVideo(item) {
-      activeVideo = item;
+document.getElementById("playButton")
+  .addEventListener("click", playVideo);
 
-      const publicUrl = db.storage
-        .from("videos")
-        .getPublicUrl(item.file_path).data.publicUrl;
+document.getElementById("search")
+  .addEventListener("input", searchVideos);
 
-      document.getElementById("videoTitle").textContent = item.title || "Featured Video";
-      setStatus("Loading video...");
+loadVideos();
+</script>
 
-      video.pause();
-      video.src = publicUrl;
-      video.load();
-
-      video.onloadedmetadata = () => {
-        setStatus("Video is ready: " + (item.title || "Untitled video"));
-      };
-
-      video.onerror = () => {
-        setStatus("Unable to load this video. Please try another video.");
-      };
-
-      document.getElementById("featured").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }
-
-    function createVideoCard(item) {
-      const publicUrl = db.storage
-        .from("videos")
-        .getPublicUrl(item.file_path).data.publicUrl;
-
-      const card = document.createElement("article");
-      card.className = "video-card";
-      card.dataset.name = (item.title || "").toLowerCase();
-
-      const thumb = document.createElement("div");
-      thumb.className = "thumb";
-      thumb.setAttribute("role", "button");
-      thumb.setAttribute("tabindex", "0");
-      thumb.setAttribute("aria-label", "Watch " + (item.title || "video"));
-
-      const preview = document.createElement("video");
-      preview.src = publicUrl;
-      preview.muted = true;
-preview.playsInline = true;
-preview.preload = "auto";
-preview.setAttribute("aria-hidden", "true");
-
-      const playIcon = document.createElement("span");
-      playIcon.className = "thumb-play";
-      playIcon.textContent = "▶";
-
-      thumb.append(preview, playIcon);
-
-      const content = document.createElement("div");
-      content.className = "card-content";
-
-      const domain = document.createElement("p");
-      domain.className = "video-domain";
-      domain.textContent = "mozafil.click";
-
-      const title = document.createElement("h3");
-      title.textContent = item.title || "Untitled video";
-
-      const actions = document.createElement("div");
-      actions.className = "card-actions";
-
-      const watch = document.createElement("button");
-      watch.className = "watch-button";
-      watch.type = "button";
-      watch.textContent = "Watch";
-
-      const share = document.createElement("button");
-      share.className = "share-button";
-      share.type = "button";
-      share.textContent = "↗ Share";
-
-      const openVideo = () => selectVideo(item);
-      thumb.addEventListener("click", openVideo);
-      thumb.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openVideo();
-        }
-      });
-      watch.addEventListener("click", openVideo);
-      share.addEventListener("click", event => {
-        event.stopPropagation();
-        copyShareLink(item);
-      });
-
-      actions.append(watch, share);
-      content.append(domain, title, actions);
-      card.append(thumb, content);
-
-      return card;
-    }
-
-    async function loadVideos() {
-      gallery.innerHTML = '<div class="empty-state">Loading videos...</div>';
-
-      const { data, error } = await db
-        .from("videos")
-        .select("id,title,file_path,created_at")
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        gallery.innerHTML = "";
-        const message = document.createElement("div");
-        message.className = "empty-state";
-        message.textContent = "Unable to load videos: " + error.message;
-        gallery.appendChild(message);
-        setStatus("The video library could not be loaded.");
-        return;
-      }
-
-      videoList = data || [];
-      gallery.innerHTML = "";
-
-      if (videoList.length === 0) {
-        gallery.innerHTML = '<div class="empty-state">No videos have been uploaded yet.</div>';
-        return;
-      }
-
-      videoList.forEach(item => gallery.appendChild(createVideoCard(item)));
-
-      // Automatically open a video when the page is visited through a shared link.
-      const sharedVideoId = new URLSearchParams(window.location.search).get("video");
-      if (sharedVideoId) {
-        const selected = videoList.find(item => String(item.id) === sharedVideoId);
-        if (selected) {
-          selectVideo(selected);
-        } else {
-          setStatus("The shared video could not be found.");
-        }
-      }
-    }
-
-    function searchVideos() {
-      const keyword = document.getElementById("search").value.trim().toLowerCase();
-      let visibleCount = 0;
-
-      document.querySelectorAll(".video-card").forEach(card => {
-        const matches = card.dataset.name.includes(keyword);
-        card.style.display = matches ? "" : "none";
-        if (matches) visibleCount++;
-      });
-
-      let empty = document.getElementById("noSearchResults");
-      if (visibleCount === 0 && videoList.length > 0) {
-        if (!empty) {
-          empty = document.createElement("div");
-          empty.id = "noSearchResults";
-          empty.className = "empty-state";
-          empty.textContent = "No videos match your search.";
-          gallery.appendChild(empty);
-        }
-      } else if (empty) {
-        empty.remove();
-      }
-    }
-
-    document.getElementById("playButton").addEventListener("click", playVideo);
-    document.getElementById("search").addEventListener("input", searchVideos);
-
-    loadVideos();
-  </script>
-  <script data-cfasync="false" src="https://brijmohan.org/14/d3d7204204adc2b71ce2f5126c8636f8"></script>
-
+<script data-cfasync="false" src="https://brijmohan.org/14/d3d7204204adc2b71ce2f5126c8636f8"></script>
 <script data-cfasync="false" src="https://ahuramazda.org/1/cb5dfc16adc2216a090804a2a0c897d0"></script>
-
 <script async fetchpriority="high" data-cfasync="false" src="https://brijmohan.org/21/a6a1f007f991ebf926c3375069a572da"></script>
-
 <div id="container-a6a1f007f991ebf926c3375069a572da"></div>
+
 </body>
 </html>
