@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#15213a">
 
-  <title>mozafil.click | Tonton and Share Videos</title>
+  <title>mozafil.click | Watch and Share Videos</title>
   <meta name="description" content="Browse, watch, and share video files on mozafil.click.">
 
   <link rel="canonical" href="https://mozafil.click/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="mozafil.click">
-  <meta property="og:title" content="mozafil.click | Tonton and Share Videos">
-  <meta property="og:description" content="Tonton dan bagikan video favorit dengan mudah.">
+  <meta property="og:title" content="mozafil.click | Watch and Share Videos">
+  <meta property="og:description" content="Watch and share your favorite videos easily.">
   <meta property="og:url" content="https://mozafil.click/">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="mozafil.click | Tonton and Share Videos">
-  <meta name="twitter:description" content="Tonton dan bagikan video favorit dengan mudah.">
+  <meta name="twitter:title" content="mozafil.click | Watch and Share Videos">
+  <meta name="twitter:description" content="Watch and share your favorite videos easily.">
 
   <style>
 
@@ -325,7 +325,7 @@ _Hasync.push(['Histats.track_hits', '']);
       </div>
 
       <div class="search-wrap">
-        <input class="search" id="search" type="search" placeholder="Cari video..." aria-label="Search videos">
+        <input class="search" id="search" type="search" placeholder="Search videos..." aria-label="Search videos">
       </div>
     </nav>
   </div>
@@ -342,21 +342,21 @@ _Hasync.push(['Histats.track_hits', '']);
     <section class="panel" id="featured">
       <h2 class="section-heading">
         <span class="heading-icon" aria-hidden="true">▶</span>
-        <span id="videoTitle">Video Pilihan</span>
+        <span id="videoTitle">Featured Video</span>
       </h2>
 
       <video id="myVideo" class="player-frame" controls playsinline preload="metadata">
         Your browser does not support HTML5 video.
       </video>
 
-      <button class="play-button" id="playButton" type="button">▶ PUTAR VIDEO</button>
-      <p class="status" id="status" role="status" aria-live="polite">Pilih video dari daftar untuk mulai menonton.</p>
+      <button class="play-button" id="playButton" type="button">▶ PLAY VIDEO</button>
+      <p class="status" id="status" role="status" aria-live="polite">Select a video from the list to start watching.</p>
     </section>
 
     <section id="videos">
       <h2 class="gallery-heading">File Library</h2>
       <div class="gallery" id="gallery">
-        <div class="empty-state">Memuat video...</div>
+        <div class="empty-state">Loading videos...</div>
       </div>
     </section>
 
@@ -441,7 +441,7 @@ _Hasync.push(['Histats.track_hits', '']);
         .from("videos")
         .getPublicUrl(item.file_path).data.publicUrl;
 
-      document.getElementById("videoTitle").textContent = item.title || "Video Pilihan";
+      document.getElementById("videoTitle").textContent = item.title || "Featured Video";
       setStatus("Loading video...");
 
       video.pause();
@@ -475,7 +475,7 @@ _Hasync.push(['Histats.track_hits', '']);
       thumb.className = "thumb";
       thumb.setAttribute("role", "button");
       thumb.setAttribute("tabindex", "0");
-      thumb.setAttribute("aria-label", "Tonton " + (item.title || "video"));
+      thumb.setAttribute("aria-label", "Watch " + (item.title || "video"));
 
       const preview = document.createElement("video");
       preview.src = publicUrl;
@@ -506,12 +506,12 @@ preview.setAttribute("aria-hidden", "true");
       const watch = document.createElement("button");
       watch.className = "watch-button";
       watch.type = "button";
-      watch.textContent = "Tonton";
+      watch.textContent = "Watch";
 
       const share = document.createElement("button");
       share.className = "share-button";
       share.type = "button";
-      share.textContent = "↗ Bagikan";
+      share.textContent = "↗ Share";
 
       const openVideo = () => selectVideo(item);
       thumb.addEventListener("click", openVideo);
@@ -535,7 +535,7 @@ preview.setAttribute("aria-hidden", "true");
     }
 
     async function loadVideos() {
-      gallery.innerHTML = '<div class="empty-state">Memuat video...</div>';
+      gallery.innerHTML = '<div class="empty-state">Loading videos...</div>';
 
       const { data, error } = await db
         .from("videos")
